@@ -1,0 +1,91 @@
+name: ghosn_app
+description: Ghosn - Plant store, care companion, and virtual plant pet.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.19.0
+
+  # State management
+  flutter_riverpod: ^2.6.1
+  riverpod_annotation: ^2.3.5
+
+  # Navigation
+  go_router: ^14.6.2
+
+  # Networking
+  dio: ^5.7.0
+  freezed_annotation: ^2.4.4
+  json_annotation: ^4.9.0
+
+  # Local storage & persistence
+  drift: ^2.21.0
+  sqlite3_flutter_libs: ^0.5.25
+  flutter_secure_storage: ^9.2.2
+  shared_preferences: ^2.3.3
+
+  # Animations
+  rive: ^0.13.17
+  flutter_animate: ^4.5.0
+  confetti: ^0.7.0
+
+  # Notifications
+  firebase_core: ^3.8.1
+  firebase_messaging: ^15.1.6
+  flutter_local_notifications: ^18.0.1
+
+  # BLE (hardware kit pairing)
+  flutter_blue_plus: ^1.35.3
+
+  # QR scanning (plant claim)
+  mobile_scanner: ^5.2.3
+  qr_flutter: ^4.1.0
+
+  # Utilities
+  image_picker: ^1.1.2
+  cached_network_image: ^3.4.1
+  fl_chart: ^0.69.0
+  url_launcher: ^6.3.1
+  package_info_plus: ^8.1.2
+  device_info_plus: ^11.1.2
+  permission_handler: ^11.3.1
+  vibration: ^2.0.0
+  sentry_flutter: ^8.10.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  build_runner: ^2.4.13
+  riverpod_generator: ^2.4.3
+  freezed: ^2.5.7
+  json_serializable: ^6.8.0
+  drift_dev: ^2.21.0
+  flutter_lints: ^4.0.0
+  mocktail: ^1.0.4
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - assets/rive/
+    - assets/images/
+
+  fonts:
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Cairo-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Cairo-Bold.ttf
+          weight: 700

@@ -1,0 +1,52 @@
+name: CI — Backend
+
+on:
+  push:
+    paths:
+      - "backend/**"
+      - ".github/workflows/ci-backend.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: ghosn
+          POSTGRES_PASSWORD: ghosn
+          POSTGRES_DB: ghosn
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+          cache-dependency-path: backend/go.sum
+
+      - name: Run migrations
+        working-directory: backend
+        env:
+          DATABASE_URL: postgres://ghosn:ghosn@localhost:5432/ghosn?sslmode=disable
+        run: |
+          go run github.com/golang-migrate/migrate/v4/cmd/migrate@latest \
+            -path db/migrations -database "$DATABASE_URL" up
+
+      - name: Test
+        working-directory: backend
+        env:
+          DATABASE_URL: postgres://ghosn:ghosn@localhost:5432/ghosn?sslmode=disable
+          JWT_SECRET: test_secret
+          ENV: test
+        run: go test ./... -race -count=1
+
+      - name: Vet
+        working-directory: backend
+        run: go vet ./...

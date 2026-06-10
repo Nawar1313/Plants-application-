@@ -1,0 +1,78 @@
+{
+  "@@locale": "en",
+  "appName": "Ghosn",
+  "@appName": {"description": "Application name"},
+
+  "welcomeTitle": "Your plants, alive.",
+  "welcomeSubtitle": "Grow, care, and play.",
+
+  "loginTitle": "Welcome back",
+  "loginPhone": "Phone number",
+  "loginContinue": "Continue",
+  "loginOtp": "Enter the code sent to {phone}",
+  "@loginOtp": {"placeholders": {"phone": {"type": "String"}}},
+
+  "registerName": "What's your name?",
+  "registerNameHint": "Your name",
+
+  "storeTitle": "Shop",
+  "storeEmpty": "No plants available right now.",
+  "cartTitle": "Cart",
+  "cartEmpty": "Your cart is empty.",
+  "checkoutTitle": "Checkout",
+  "orderPlaced": "Order placed!",
+  "orderDeliveryInfo": "We'll deliver to you soon.",
+  "paymentCod": "Cash on delivery",
+  "paymentOnline": "Pay online",
+
+  "myPlantsTitle": "My Plants",
+  "myPlantsEmpty": "No plants yet.",
+  "scanQrTitle": "Scan plant QR",
+  "scanQrHint": "Point your camera at the QR code on your plant.",
+  "plantClaimed": "Plant added to your collection!",
+  "plantAlreadyClaimed": "This plant has already been claimed.",
+
+  "waterAction": "Water me!",
+  "fertilizeAction": "Feed me!",
+  "repotAction": "New pot!",
+  "sunlightAction": "Sunlight!",
+
+  "moodThriving": "Thriving",
+  "moodHappy": "Happy",
+  "moodThirsty": "Thirsty",
+  "moodSad": "Needs care",
+  "moodWilting": "Wilting",
+  "moodSleeping": "Sleeping",
+
+  "gamePointsLabel": "{points} pts",
+  "@gamePointsLabel": {"placeholders": {"points": {"type": "int"}}},
+  "gameStreakLabel": "{days} day streak",
+  "@gameStreakLabel": {"placeholders": {"days": {"type": "int"}}},
+  "gameLevelLabel": "Level {level}",
+  "@gameLevelLabel": {"placeholders": {"level": {"type": "int"}}},
+  "achievementUnlocked": "Achievement unlocked!",
+
+  "devicePairTitle": "Connect sensor kit",
+  "devicePairScanning": "Scanning for your kit...",
+  "devicePairConnected": "Kit connected!",
+  "deviceSoilMoisture": "Soil moisture",
+  "deviceLight": "Light",
+  "deviceTemperature": "Temperature",
+  "deviceWaterNow": "Water now",
+  "deviceWatering": "Watering...",
+
+  "notificationsTitle": "Notifications",
+  "notificationsEmpty": "All caught up!",
+
+  "profileTitle": "Profile",
+  "profileLanguage": "Language",
+  "profileLogout": "Log out",
+
+  "errorGeneric": "Something went wrong. Please try again.",
+  "errorNetwork": "No connection. Check your internet.",
+  "retry": "Retry",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "save": "Save",
+  "done": "Done"
+}

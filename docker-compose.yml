@@ -1,0 +1,84 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ghosn
+      POSTGRES_PASSWORD: ghosn
+      POSTGRES_DB: ghosn
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ghosn"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  emqx:
+    image: emqx:5.7
+    environment:
+      EMQX_NODE__COOKIE: ghosn_secret_cookie
+      EMQX_AUTHENTICATION__1__MECHANISM: password_based
+      EMQX_AUTHENTICATION__1__BACKEND: http
+      EMQX_AUTHENTICATION__1__URL: http://backend:8080/internal/mqtt/auth
+      EMQX_AUTHENTICATION__1__METHOD: post
+      EMQX_AUTHORIZATION__SOURCES__1__TYPE: http
+      EMQX_AUTHORIZATION__SOURCES__1__URL: http://backend:8080/internal/mqtt/acl
+      EMQX_AUTHORIZATION__SOURCES__1__METHOD: post
+    ports:
+      - "1883:1883"    # MQTT
+      - "18083:18083"  # Dashboard
+    volumes:
+      - emqx_data:/opt/emqx/data
+    healthcheck:
+      test: ["CMD", "emqx", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      target: dev
+    environment:
+      DATABASE_URL: postgres://ghosn:ghosn@postgres:5432/ghosn?sslmode=disable
+      MQTT_BROKER: tcp://emqx:1883
+      JWT_SECRET: dev_jwt_secret_change_in_prod
+      ENV: development
+      PORT: 8080
+      ADMIN_EMAIL: admin@ghosn.app
+      ADMIN_PASSWORD: admin123
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      emqx:
+        condition: service_healthy
+    develop:
+      watch:
+        - action: rebuild
+          path: ./backend
+
+  worker:
+    build:
+      context: ./backend
+      target: dev
+    command: ["/app/worker"]
+    environment:
+      DATABASE_URL: postgres://ghosn:ghosn@postgres:5432/ghosn?sslmode=disable
+      MQTT_BROKER: tcp://emqx:1883
+      JWT_SECRET: dev_jwt_secret_change_in_prod
+      ENV: development
+    depends_on:
+      postgres:
+        condition: service_healthy
+      emqx:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  emqx_data:

@@ -1,0 +1,73 @@
+{
+  "@@locale": "ar",
+  "appName": "غصن",
+
+  "welcomeTitle": "نباتاتك، حية.",
+  "welcomeSubtitle": "اعتنِ، العب، واحصد.",
+
+  "loginTitle": "مرحباً بعودتك",
+  "loginPhone": "رقم الهاتف",
+  "loginContinue": "متابعة",
+  "loginOtp": "أدخل الرمز المرسل إلى {phone}",
+
+  "registerName": "ما اسمك؟",
+  "registerNameHint": "اسمك",
+
+  "storeTitle": "المتجر",
+  "storeEmpty": "لا توجد نباتات متاحة حالياً.",
+  "cartTitle": "السلة",
+  "cartEmpty": "سلتك فارغة.",
+  "checkoutTitle": "إتمام الطلب",
+  "orderPlaced": "تم الطلب!",
+  "orderDeliveryInfo": "سنوصّل إليك قريباً.",
+  "paymentCod": "الدفع عند الاستلام",
+  "paymentOnline": "الدفع أونلاين",
+
+  "myPlantsTitle": "نباتاتي",
+  "myPlantsEmpty": "لا نباتات بعد.",
+  "scanQrTitle": "امسح رمز QR",
+  "scanQrHint": "وجّه الكاميرا نحو رمز QR على نبتتك.",
+  "plantClaimed": "أُضيفت النبتة إلى مجموعتك!",
+  "plantAlreadyClaimed": "هذه النبتة محجوزة بالفعل.",
+
+  "waterAction": "اسقني!",
+  "fertilizeAction": "أطعمني!",
+  "repotAction": "أريد وعاءً جديداً!",
+  "sunlightAction": "أحتاج شمساً!",
+
+  "moodThriving": "مزهر",
+  "moodHappy": "سعيد",
+  "moodThirsty": "عطشان",
+  "moodSad": "يحتاج عناية",
+  "moodWilting": "يذبل",
+  "moodSleeping": "نائم",
+
+  "gamePointsLabel": "{points} نقطة",
+  "gameStreakLabel": "سلسلة {days} يوم",
+  "gameLevelLabel": "المستوى {level}",
+  "achievementUnlocked": "إنجاز جديد!",
+
+  "devicePairTitle": "ربط جهاز المستشعر",
+  "devicePairScanning": "جارٍ البحث عن جهازك...",
+  "devicePairConnected": "الجهاز متصل!",
+  "deviceSoilMoisture": "رطوبة التربة",
+  "deviceLight": "الإضاءة",
+  "deviceTemperature": "الحرارة",
+  "deviceWaterNow": "اسقِ الآن",
+  "deviceWatering": "يسقي...",
+
+  "notificationsTitle": "الإشعارات",
+  "notificationsEmpty": "لا إشعارات جديدة!",
+
+  "profileTitle": "الملف الشخصي",
+  "profileLanguage": "اللغة",
+  "profileLogout": "تسجيل الخروج",
+
+  "errorGeneric": "حدث خطأ. حاول مجدداً.",
+  "errorNetwork": "لا يوجد اتصال. تحقق من الإنترنت.",
+  "retry": "إعادة المحاولة",
+  "cancel": "إلغاء",
+  "confirm": "تأكيد",
+  "save": "حفظ",
+  "done": "تم"
+}
